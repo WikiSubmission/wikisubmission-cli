@@ -33,3 +33,9 @@ exports.formatMarkdown = (text, mode = "default") => {
     })
     .replace(/^/, defaultColor);
 };
+
+// The SDK defaults to db.wikisubmission.org, which is shut down; the same project answers at its
+// own Supabase address.
+exports.clientConfig = {
+  endpointUrl: "https://lbubcoodmaimkadoessn.supabase.co",
+};

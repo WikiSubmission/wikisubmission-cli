@@ -1,6 +1,6 @@
 const { Command } = require("commander");
 const logger = require("node-color-log");
-const { baseLog, formatMarkdown } = require("./utils");
+const { baseLog, formatMarkdown, clientConfig } = require("./utils");
 const { default: WikiSubmission } = require("wikisubmission-sdk");
 
 exports.default = new Command()
@@ -34,7 +34,7 @@ exports.default = new Command()
       strict,
     } = options;
 
-    const ws = WikiSubmission.createClient();
+    const ws = WikiSubmission.createClient(clientConfig);
     const includeCommentary = !nocommentary;
 
     if (query === "rv" || query === "randomverse") {
